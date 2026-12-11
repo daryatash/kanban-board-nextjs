@@ -18,6 +18,18 @@ export async function getBoard(id: string) {
   return board
 }
 
+export async function getAllBoards() {
+  const boards = await prisma.board.findMany({
+    include: {
+      _count: {
+        select: { columns: true },
+      },
+    }
+  })
+  
+  return boards
+}
+
 export async function createCard(columnId: string, title: string, boardId: string) {
   const lastCard = await prisma.card.findFirst({
     where: { columnId },
