@@ -1,5 +1,5 @@
 import { getBoard } from "@/app/actions"
-import AddCardButton from "./AddCardButton"
+import AddCard from "./AddCard"
 
 type BoardContentProps = {
   params: Promise<{ id: string }>
@@ -48,9 +48,8 @@ export default async function BoardContent({ params }: BoardContentProps) {
               ))}
             </ul>
 
-            <AddCardButton
+            <AddCard
               columnId={col.id}
-              title="Обновить VS Code"
               boardId={id}
             />
           </div>

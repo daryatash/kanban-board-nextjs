@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "postinstall": "prisma generate"
+    "postinstall": "prisma generate",
+    "migrate:deploy": "cross-env DATABASE_URL=\"postgres://059bc2e78aa7d544724f35237c9eaf6dda718a545bc1b084664512671c1e1752:sk_SPNnfMmNWd2C1pj7DwJ0-@db.prisma.io:5432/postgres?sslmode=require\" prisma migrate deploy"
   },
   "dependencies": {
     "@prisma/adapter-pg": "^7.10.1",
@@ -24,6 +25,7 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "babel-plugin-react-compiler": "1.0.0",
+    "cross-env": "^10.1.0",
     "eslint": "^10",
     "eslint-config-next": "16.5.1",
     "prisma": "7",
