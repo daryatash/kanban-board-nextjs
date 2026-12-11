@@ -1,13 +1,14 @@
 import { PrismaClient } from "@/generated/prisma/client"
 import { PrismaPg } from "@prisma/adapter-pg"
 
-const databaseUrl = process.env.DATABASE_URL
-if (!databaseUrl) {
-  throw new Error("DATABASE_URL is not defined")
+const connectionString = process.env.DATABASE_URL_POOLED ?? process.env.DATABASE_URL
+
+if (!connectionString) {
+  throw new Error("DATABASE_URL or DATABASE_URL_POOLED is not defined")
 }
 
 const adapter = new PrismaPg({
-  connectionString: databaseUrl
+  connectionString
 })
 
 const globalForPrisma = globalThis as unknown as {

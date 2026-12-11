@@ -1,5 +1,6 @@
-import { getBoard } from "@/app/actions"
+import { deleteCard, getBoard } from "@/app/actions"
 import AddCard from "./AddCard"
+import DeleteCard from "./DeleteCard";
 
 type BoardContentProps = {
   params: Promise<{ id: string }>
@@ -36,9 +37,12 @@ export default async function BoardContent({ params }: BoardContentProps) {
               {col.cards.map((card) => (
                 <li
                   key={card.id}
-                  className="cursor-grab rounded-lg bg-white p-3 shadow-sm transition hover:shadow-md active:cursor-grabbing"
+                  className="group cursor-grab rounded-lg bg-white p-3 shadow-sm transition hover:shadow-md active:cursor-grabbing"
                 >
-                  <p className="text-sm text-gray-800">{card.title}</p>
+                  <div className="flex items-start justify-between gap-2">
+                    <p className="text-sm text-gray-800">{card.title}</p>
+                    <DeleteCard cardId={card.id} boardId={id} />
+                  </div>
                   {card.description && (
                     <p className="mt-1 text-xs text-gray-500 line-clamp-2">
                       {card.description}

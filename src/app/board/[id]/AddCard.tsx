@@ -8,7 +8,7 @@ type AddCardProps = {
   boardId: string
 }
 
-export default function AddCard({ columnId, boardId}: AddCardProps) {
+export default function AddCard({ columnId, boardId }: AddCardProps) {
   const [title, setTitle] = useState('')
   const [isEditing, setIsEditing] = useState(false)
   const [isSubmitting, setIsSubmitting] = useState(false)
