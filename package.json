@@ -11,6 +11,9 @@
     "migrate:deploy": "cross-env DATABASE_URL=\"postgres://059bc2e78aa7d544724f35237c9eaf6dda718a545bc1b084664512671c1e1752:sk_SPNnfMmNWd2C1pj7DwJ0-@db.prisma.io:5432/postgres?sslmode=require\" prisma migrate deploy"
   },
   "dependencies": {
+    "@dnd-kit/core": "^6.3.1",
+    "@dnd-kit/sortable": "^10.0.0",
+    "@dnd-kit/utilities": "^3.2.2",
     "@prisma/adapter-pg": "^7.10.1",
     "@prisma/client": "7",
     "next": "16.5.1",

@@ -18,6 +18,10 @@ export async function getBoard(id: string) {
   return board
 }
 
+
+export type BoardWithColumns = NonNullable<Awaited<ReturnType<typeof getBoard>>>
+export type ColumnWithCards = BoardWithColumns['columns'][number]
+
 export async function getAllBoards() {
   const boards = await prisma.board.findMany({
     include: {
@@ -79,5 +83,41 @@ export async function deleteCard(cardId: string, boardId: string) {
     timeout: 15000,
   })
 
+  revalidatePath(`/board/${boardId}`)
+}
+
+type CardPosition = { id: string; position: number }
+
+export async function updateCardPositions(
+  activeColumnId: string,
+  overColumnId: string,
+  activeCards: CardPosition[],
+  overCards: CardPosition[],
+  boardId: string
+) {
+  await prisma.$transaction([
+    ...activeCards.map((card, index) => 
+      prisma.card.update({
+        where: { id: card.id },
+        data: {
+          columnId: activeColumnId,
+          position: index
+        }
+      })
+    ),
+    ...overCards.map((card, index) =>
+      prisma.card.update({
+        where: { id: card.id },
+        data: { 
+          columnId: overColumnId, 
+          position: index 
+        },
+      })
+    ),
+  ],
+  {
+    maxWait: 10000,
+    timeout: 15000,
+  })
   revalidatePath(`/board/${boardId}`)
 }
