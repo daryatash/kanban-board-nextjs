@@ -8,12 +8,14 @@ import {
   verticalListSortingStrategy,
 } from "@dnd-kit/sortable";
 import { useDroppable } from "@dnd-kit/core";
+import type { Card } from "@/generated/prisma/client";
 
 type ColumnProps = {
   column: ColumnWithCards;
   boardId: string;
+  onEdit: (card: Card) => void
 };
-export default function Column({ column, boardId }: ColumnProps) {
+export default function Column({ column, boardId, onEdit }: ColumnProps) {
   const { setNodeRef } = useDroppable({ id: column.id })
 
   return (
@@ -35,7 +37,7 @@ export default function Column({ column, boardId }: ColumnProps) {
       >
         <ul className="flex flex-col gap-2">
           {column.cards.map((card) => (
-            <SortableCard key={card.id} card={card} boardId={boardId} />
+            <SortableCard key={card.id} card={card} boardId={boardId} onEdit={onEdit} />
           ))}
         </ul>
       </SortableContext>

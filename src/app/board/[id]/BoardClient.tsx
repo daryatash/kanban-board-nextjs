@@ -14,6 +14,8 @@ import {
 } from "@dnd-kit/core";
 import { arrayMove, sortableKeyboardCoordinates } from "@dnd-kit/sortable";
 import { useState } from "react";
+import type { Card } from "@/generated/prisma/client";
+import EditCardModal from "./EditCardModal";
 
 type BoardClientProps = {
   board: BoardWithColumns;
@@ -21,6 +23,19 @@ type BoardClientProps = {
 
 export default function BoardClient({ board }: BoardClientProps) {
   const [columns, setColumns] = useState(board.columns)
+  const [editingCard, setEditingCard] = useState<Card | null>(null)
+
+  function handleEdit(card: Card) {
+    setEditingCard(card)
+  }
+
+  function handleCardSaved(updatedCard: Card) {
+    setColumns(prev => prev.map(col => ({
+      ...col,
+      cards: col.cards.map(card => card.id === updatedCard.id ? updatedCard : card)
+    })))
+    setEditingCard(null)
+  }
 
   const sensors = useSensors(
     useSensor(PointerSensor, {
@@ -133,10 +148,17 @@ export default function BoardClient({ board }: BoardClientProps) {
       > {/* closestCorners находит ближайшую колонку по расстоянию между углами, а не требует прямого наложения */}
         <div className="flex gap-4 overflow-x-auto pb-4">
           {columns.map((column) => (
-            <Column key={column.id} column={column} boardId={board.id} />
+            <Column key={column.id} column={column} boardId={board.id} onEdit={handleEdit}/>
           ))}
         </div>
       </DndContext>
+      {editingCard && 
+        <EditCardModal 
+          card={editingCard}
+          boardId={board.id}
+          onClose={() => setEditingCard(null)}
+          onSaved={handleCardSaved}
+        />}
     </div>
   )
 }

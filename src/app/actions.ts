@@ -8,8 +8,11 @@ export async function getBoard(id: string) {
     where: { id },
     include: {
       columns: {
+        orderBy: { position: 'asc' },
         include: {
-          cards: true
+          cards: {
+            orderBy: { position: 'asc' },
+          }
         }
       }
     }
@@ -84,6 +87,25 @@ export async function deleteCard(cardId: string, boardId: string) {
   })
 
   revalidatePath(`/board/${boardId}`)
+}
+
+export async function updateCard(
+  cardId: string, 
+  title: string, 
+  description: string | null,
+  boardId: string
+) {
+  const updated = await prisma.card.update({
+    where: {
+      id: cardId
+    },
+    data: {
+      title,
+      description
+    }
+  })
+  revalidatePath(`/board/${boardId}`)
+  return updated
 }
 
 type CardPosition = { id: string; position: number }
