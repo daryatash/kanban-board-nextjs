@@ -37,6 +37,68 @@ export async function getAllBoards() {
   return boards
 }
 
+export async function createColumn(boardId: string, title: string) {
+  const lastColumn = await prisma.column.findFirst({
+    where: { boardId },
+    orderBy: { position: 'desc' },
+    select: { position: true }
+  })
+
+  const nextPosition = lastColumn ? lastColumn.position + 1 : 0
+
+  await prisma.column.create({
+    data: {
+      title,
+      boardId,
+      position: nextPosition
+    }
+  })
+
+  revalidatePath(`/board/${boardId}`)
+}
+
+export async function renameColumn(columnId: string, boardId: string, title: string) {
+  await prisma.column.update({
+    where: { id: columnId },
+    data: { title }
+  })
+
+  revalidatePath(`/board/${boardId}`)
+}
+
+export async function deleteColumn(columnId: string) {
+  const column = await prisma.column.findUnique({
+    where: { id: columnId },
+    select: {
+      boardId: true,
+      position: true,
+    }
+  })
+
+  if (!column) return
+  
+  await prisma.$transaction(async (tx) => {
+    await tx.column.delete({
+      where: { id: columnId }
+    })
+
+    await tx.column.updateMany({
+      where: {
+        boardId: column.boardId,
+        position: { gt: column.position }
+      },
+      data: {
+        position: { decrement: 1 }
+      }
+    })
+  }, {
+    maxWait: 10000,
+    timeout: 15000,
+  })
+
+  revalidatePath(`/board/${column.boardId}`)
+}
+
 export async function createCard(columnId: string, title: string, boardId: string) {
   const lastCard = await prisma.card.findFirst({
     where: { columnId },
@@ -95,7 +157,7 @@ export async function updateCard(
   description: string | null,
   boardId: string
 ) {
-  const updated = await prisma.card.update({
+  await prisma.card.update({
     where: {
       id: cardId
     },
@@ -105,7 +167,6 @@ export async function updateCard(
     }
   })
   revalidatePath(`/board/${boardId}`)
-  return updated
 }
 
 type CardPosition = { id: string; position: number }

@@ -9,10 +9,9 @@ type EditCardModalProps = {
   card: Card
   boardId: string
   onClose: () => void
-  onSaved: (updatedCard: Card) => void
 }
 
-export default function EditCardModal({ card, boardId, onClose, onSaved }: EditCardModalProps) {
+export default function EditCardModal({ card, boardId, onClose }: EditCardModalProps) {
   const [title, setTitle] = useState(card.title)
   const [description, setDescription] = useState(card.description ?? '')
   const [isSaving, setIsSaving] = useState(false)
@@ -21,8 +20,7 @@ export default function EditCardModal({ card, boardId, onClose, onSaved }: EditC
     if (!title.trim() || isSaving) return
     setIsSaving(true)
     try {
-      const updated = await updateCard(card.id, title.trim(), description.trim() || null, boardId)
-      onSaved(updated)
+      await updateCard(card.id, title.trim(), description.trim() || null, boardId)
       onClose()
     } finally {
       setIsSaving(false)
