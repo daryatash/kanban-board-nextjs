@@ -12,6 +12,7 @@ import type { Card } from "@/generated/prisma/client";
 import DeleteButton from "./DeleteButton";
 import EditButton from "./EditButton";
 import { useState } from "react";
+import ConfirmDialog from "./ConfirmDialog";
 
 type ColumnProps = {
   column: ColumnWithCards;
@@ -24,6 +25,7 @@ export default function Column({ column, boardId, onEdit }: ColumnProps) {
   const [title, setTitle] = useState(column.title);
   const [isSaving, setIsSaving] = useState(false);
   const [isEditing, setIsEditing] = useState(false);
+  const [isConfirmOpen, setIsConfirmOpen] = useState(false);
 
   async function handleRename() {
     if (!title.trim() || isSaving) return;
@@ -85,10 +87,13 @@ export default function Column({ column, boardId, onEdit }: ColumnProps) {
             />
           )}
           {!isEditing && (
-            <DeleteButton
-              onDelete={() => deleteColumn(column.id)}
-              ariaLabel="Удалить колонку"
-            />
+            <button
+              onClick={() => setIsConfirmOpen(true)}
+              className="shrink-0 rounded p-1 text-xs text-gray-400 transition hover:bg-gray-100 hover:text-gray-700"
+              aria-label="Удалить колонку"
+            >
+              ✕
+            </button>
           )}
         </div>
       </div>
@@ -109,6 +114,14 @@ export default function Column({ column, boardId, onEdit }: ColumnProps) {
       </SortableContext>
 
       <AddCard columnId={column.id} boardId={boardId} />
+      {isConfirmOpen && (
+        <ConfirmDialog
+          title="Удалить колонку?"
+          description={`Колонка «${column.title}» и все её карточки (${column.cards.length}) будут удалены безвозвратно.`}
+          onConfirm={() => deleteColumn(column.id)}
+          onClose={() => setIsConfirmOpen(false)}
+        />
+      )}
     </div>
   );
 }
