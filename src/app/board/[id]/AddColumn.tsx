@@ -1,38 +1,35 @@
-'use client'
+"use client";
 
-import { createColumn } from "@/app/actions"
-import { useState } from "react"
+import { createColumn } from "@/app/actions";
+import { useHandleSubmit } from "@/app/hooks/useHandleSubmit";
+import { useState } from "react";
 
 type AddColumnProps = {
-  boardId: string
-}
+  boardId: string;
+};
 
 export default function AddColumn({ boardId }: AddColumnProps) {
-  const [title, setTitle] = useState('')
-  const [isEditing, setIsEditing] = useState(false)
-  const [isSubmitting, setIsSubmitting] = useState(false)
-
-  const handleSubmit = async () => {
-    if (!title.trim() || isSubmitting) return
-    setIsSubmitting(true)
-    try {
-      await createColumn(boardId, title.trim())
-      setTitle('')
-      setIsEditing(false)
-    } finally {
-      setIsSubmitting(false)
-    }
-  }
-
-  if (!isEditing) return (
-    <button 
-      onClick={() => setIsEditing(true)}
-      className="mt-2 w-full rounded-lg border border-dashed border-gray-300 px-3 py-2 text-left text-sm text-gray-500 transition hover:border-gray-400 hover:bg-white hover:text-gray-700"
-    >
-      + Добавить колонку
-    </button>
-  )
+  const {
+    title,
+    setTitle,
+    isEditing,
+    setIsEditing,
+    isSubmitting,
+    handleSubmit,
+  } = useHandleSubmit({
+    onSave: (title) => createColumn(boardId, title),
+  });
   
+  if (!isEditing)
+    return (
+      <button
+        onClick={() => setIsEditing(true)}
+        className="mt-2 w-full rounded-lg border border-dashed border-gray-300 px-3 py-2 text-left text-sm text-gray-500 transition hover:border-gray-400 hover:bg-white hover:text-gray-700"
+      >
+        + Добавить колонку
+      </button>
+    );
+
   return (
     <div className="mt-2">
       <textarea
@@ -40,13 +37,13 @@ export default function AddColumn({ boardId }: AddColumnProps) {
         value={title}
         onChange={(e) => setTitle(e.target.value)}
         onKeyDown={(e) => {
-          if (e.key === 'Enter' && !e.shiftKey) {
-            e.preventDefault()
-            handleSubmit()
+          if (e.key === "Enter" && !e.shiftKey) {
+            e.preventDefault();
+            handleSubmit();
           }
-          if (e.key === 'Escape') {
-            setIsEditing(false)
-            setTitle('')
+          if (e.key === "Escape") {
+            setIsEditing(false);
+            setTitle("");
           }
         }}
         placeholder="Введите название колонки..."
@@ -59,12 +56,12 @@ export default function AddColumn({ boardId }: AddColumnProps) {
           onClick={handleSubmit}
           className="rounded-lg bg-blue-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-blue-700"
         >
-          {isSubmitting ? 'Добавление...' : 'Добавить'}
+          {isSubmitting ? "Добавление..." : "Добавить"}
         </button>
         <button
           onClick={() => {
-            setIsEditing(false)
-            setTitle('')
+            setIsEditing(false);
+            setTitle("");
           }}
           className="rounded-lg px-3 py-1.5 text-sm text-gray-500 hover:bg-gray-200"
         >
@@ -72,5 +69,5 @@ export default function AddColumn({ boardId }: AddColumnProps) {
         </button>
       </div>
     </div>
-  )
+  );
 }

@@ -1,7 +1,7 @@
 'use client'
 
 import { createCard } from "@/app/actions"
-import { useState } from "react"
+import { useHandleSubmit } from "@/app/hooks/useHandleSubmit"
 
 type AddCardProps = {
   columnId: string, 
@@ -9,21 +9,16 @@ type AddCardProps = {
 }
 
 export default function AddCard({ columnId, boardId }: AddCardProps) {
-  const [title, setTitle] = useState('')
-  const [isEditing, setIsEditing] = useState(false)
-  const [isSubmitting, setIsSubmitting] = useState(false)
-
-  const handleSubmit = async () => {
-    if (!title.trim() || isSubmitting) return
-    setIsSubmitting(true)
-    try {
-      await createCard(columnId, title.trim(), boardId)
-      setTitle('')
-      setIsEditing(false)
-    } finally {
-      setIsSubmitting(false)
-    }
-  }
+  const { 
+    title, 
+    setTitle, 
+    isEditing, 
+    setIsEditing, 
+    isSubmitting, 
+    handleSubmit
+  } = useHandleSubmit({
+    onSave: (title) => createCard(columnId, title, boardId)
+  })
 
   if (!isEditing) return (
     <button 
