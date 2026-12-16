@@ -2,7 +2,6 @@
 
 import { createColumn } from "@/app/actions";
 import { useHandleSubmit } from "@/app/hooks/useHandleSubmit";
-import { useState } from "react";
 
 type AddColumnProps = {
   boardId: string;

@@ -37,6 +37,26 @@ export async function getAllBoards() {
   return boards
 }
 
+export async function createBoard(title: string) {
+  await prisma.board.create({
+    data: {
+      title
+    }
+  })
+
+  revalidatePath('/boards')
+}
+
+export async function deleteBoard(boardId: string) {
+  await prisma.board.delete({
+    where: {
+      id: boardId
+    }
+  })
+
+  revalidatePath('/boards')
+}
+
 export async function createColumn(boardId: string, title: string) {
   const lastColumn = await prisma.column.findFirst({
     where: { boardId },

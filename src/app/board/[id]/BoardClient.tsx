@@ -1,6 +1,6 @@
 "use client";
 
-import { BoardWithColumns, updateCardPositions } from "@/app/actions";
+import { BoardWithColumns, createColumn, updateCardPositions } from "@/app/actions";
 import Column from "./Column";
 import {
   closestCorners,
@@ -18,6 +18,7 @@ import { useState, useEffect } from "react";
 import type { Card } from "@/generated/prisma/client";
 import EditCardModal from "./EditCardModal";
 import AddColumn from "./AddColumn";
+import InlineCreateForm from "@/app/components/InlineCreateForm";
 
 type BoardClientProps = {
   board: BoardWithColumns;
@@ -233,7 +234,11 @@ export default function BoardClient({ board }: BoardClientProps) {
           onClose={() => setEditingCard(null)}
         />
       )}
-      <AddColumn boardId={board.id} />
+      <InlineCreateForm
+        buttonLabel="+ Добавить колонку"
+        placeholder="Введите название колонки..."
+        onSave={(title) => createColumn(board.id, title)}
+      />
     </div>
   );
 }

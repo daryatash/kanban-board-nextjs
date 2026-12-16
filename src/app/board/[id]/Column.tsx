@@ -1,6 +1,6 @@
 "use client";
 
-import { ColumnWithCards, deleteColumn, renameColumn } from "@/app/actions";
+import { ColumnWithCards, createCard, deleteColumn, renameColumn } from "@/app/actions";
 import AddCard from "./AddCard";
 import SortableCard from "./SortableCard";
 import {
@@ -13,6 +13,7 @@ import DeleteButton from "./DeleteButton";
 import EditButton from "./EditButton";
 import { useState } from "react";
 import ConfirmDialog from "./ConfirmDialog";
+import InlineCreateForm from "@/app/components/InlineCreateForm";
 
 type ColumnProps = {
   column: ColumnWithCards;
@@ -113,7 +114,11 @@ export default function Column({ column, boardId, onEdit }: ColumnProps) {
         </ul>
       </SortableContext>
 
-      <AddCard columnId={column.id} boardId={boardId} />
+      <InlineCreateForm
+        buttonLabel="+ Добавить карточку"
+        placeholder="Введите название карточки..."
+        onSave={(title) => createCard(column.id, title, boardId)}
+      />
       {isConfirmOpen && (
         <ConfirmDialog
           title="Удалить колонку?"
