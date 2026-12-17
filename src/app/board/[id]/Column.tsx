@@ -12,8 +12,9 @@ import type { Card } from "@/generated/prisma/client";
 import DeleteButton from "./DeleteButton";
 import EditButton from "./EditButton";
 import { useState } from "react";
-import ConfirmDialog from "./ConfirmDialog";
+import ConfirmDialog from "../../components/ConfirmDialog";
 import InlineCreateForm from "@/app/components/InlineCreateForm";
+import { useHandleRename } from "@/app/hooks/useHandleRename";
 
 type ColumnProps = {
   column: ColumnWithCards;
@@ -23,21 +24,18 @@ type ColumnProps = {
 export default function Column({ column, boardId, onEdit }: ColumnProps) {
   const { setNodeRef } = useDroppable({ id: column.id });
 
-  const [title, setTitle] = useState(column.title);
-  const [isSaving, setIsSaving] = useState(false);
-  const [isEditing, setIsEditing] = useState(false);
   const [isConfirmOpen, setIsConfirmOpen] = useState(false);
 
-  async function handleRename() {
-    if (!title.trim() || isSaving) return;
-    setIsSaving(true);
-    try {
-      await renameColumn(column.id, boardId, title);
-      setIsEditing(false);
-    } finally {
-      setIsSaving(false);
-    }
-  }
+  const { 
+    title,
+    setTitle,
+    isEditing,
+    setIsEditing,
+    handleRename
+  } = useHandleRename({
+    onRename: (title) => renameColumn(column.id, boardId, title),
+    initialValue: column.title
+  })
 
   return (
     <div

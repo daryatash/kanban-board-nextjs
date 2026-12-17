@@ -57,6 +57,15 @@ export async function deleteBoard(boardId: string) {
   revalidatePath('/boards')
 }
 
+export async function renameBoard(boardId: string, title: string) {
+  await prisma.column.update({
+    where: { id: boardId },
+    data: { title }
+  })
+
+  revalidatePath(`/board/${boardId}`)
+}
+
 export async function createColumn(boardId: string, title: string) {
   const lastColumn = await prisma.column.findFirst({
     where: { boardId },
