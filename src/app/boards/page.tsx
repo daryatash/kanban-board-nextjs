@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import BoardsList from "./BoardsList";
+import BoardsListContent from "./BoardsListContent";
 
 export default function BoardsPage() {
   return (
@@ -10,7 +10,7 @@ export default function BoardsPage() {
           <div className="text-center text-gray-500">Загрузка досок...</div>
         }
       >
-        <BoardsList />
+        <BoardsListContent />
       </Suspense>
     </div>
   );

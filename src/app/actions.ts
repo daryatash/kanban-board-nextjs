@@ -24,9 +24,11 @@ export async function getBoard(id: string) {
 
 export type BoardWithColumns = NonNullable<Awaited<ReturnType<typeof getBoard>>>
 export type ColumnWithCards = BoardWithColumns['columns'][number]
+export type BoardWithCount = Awaited<ReturnType<typeof getAllBoards>>[number]
 
 export async function getAllBoards() {
   const boards = await prisma.board.findMany({
+    orderBy: { createdAt: 'desc' },
     include: {
       _count: {
         select: { columns: true },
@@ -58,7 +60,7 @@ export async function deleteBoard(boardId: string) {
 }
 
 export async function renameBoard(boardId: string, title: string) {
-  await prisma.column.update({
+  await prisma.board.update({
     where: { id: boardId },
     data: { title }
   })
