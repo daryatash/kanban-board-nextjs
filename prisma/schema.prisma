@@ -15,6 +15,8 @@ datasource db {
 model Board {
   id        String   @id @default(cuid())
   title     String
+  userId    String?
+  user      User?     @relation(fields: [userId], references: [id], onDelete: Cascade)  
   columns   Column[]
   createdAt DateTime @default(now()) @map("created_at")
   updatedAt DateTime @updatedAt @map("updated_at")
@@ -46,4 +48,14 @@ model Card {
   updatedAt   DateTime @updatedAt @map("updated_at")
 
   @@map("card")
+}
+
+model User {
+  id       String  @id @default(cuid())
+  username String  @unique
+  password String
+  role     String
+  boards   Board[]
+
+  @@map("user")
 }

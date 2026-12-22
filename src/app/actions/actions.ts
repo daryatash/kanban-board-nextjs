@@ -2,8 +2,10 @@
 
 import { prisma } from "@/lib/prisma";
 import { revalidatePath } from "next/cache";
+import { requireBoardAccess, requireCardAccess, requireColumnAccess, requireUser } from "./actionsHelpers";
 
 export async function getBoard(id: string) {
+  await requireBoardAccess(id)
   const board = await prisma.board.findUnique({
     where: { id },
     include: {
@@ -27,22 +29,28 @@ export type ColumnWithCards = BoardWithColumns['columns'][number]
 export type BoardWithCount = Awaited<ReturnType<typeof getAllBoards>>[number]
 
 export async function getAllBoards() {
-  const boards = await prisma.board.findMany({
-    orderBy: { createdAt: 'desc' },
-    include: {
-      _count: {
-        select: { columns: true },
-      },
-    }
-  })
+  const user = await requireUser()
   
-  return boards
+  if (user.role === 'superuser') {
+    return prisma.board.findMany({
+      orderBy: { createdAt: 'desc' },
+      include: { _count: { select: { columns: true } } },
+    })
+  }
+  
+  return prisma.board.findMany({
+    where: { userId: user.id },
+    orderBy: { createdAt: 'desc' },
+    include: { _count: { select: { columns: true } } },
+  })
 }
 
 export async function createBoard(title: string) {
+  const user = await requireUser()
   await prisma.board.create({
     data: {
-      title
+      title,
+      userId: user.id
     }
   })
 
@@ -50,6 +58,7 @@ export async function createBoard(title: string) {
 }
 
 export async function deleteBoard(boardId: string) {
+  await requireBoardAccess(boardId)
   await prisma.board.delete({
     where: {
       id: boardId
@@ -60,6 +69,7 @@ export async function deleteBoard(boardId: string) {
 }
 
 export async function renameBoard(boardId: string, title: string) {
+  await requireBoardAccess(boardId)
   await prisma.board.update({
     where: { id: boardId },
     data: { title }
@@ -69,6 +79,7 @@ export async function renameBoard(boardId: string, title: string) {
 }
 
 export async function createColumn(boardId: string, title: string) {
+  await requireBoardAccess(boardId)
   const lastColumn = await prisma.column.findFirst({
     where: { boardId },
     orderBy: { position: 'desc' },
@@ -89,6 +100,7 @@ export async function createColumn(boardId: string, title: string) {
 }
 
 export async function renameColumn(columnId: string, boardId: string, title: string) {
+  await requireColumnAccess(columnId)
   await prisma.column.update({
     where: { id: columnId },
     data: { title }
@@ -98,6 +110,7 @@ export async function renameColumn(columnId: string, boardId: string, title: str
 }
 
 export async function deleteColumn(columnId: string) {
+  await requireColumnAccess(columnId)
   const column = await prisma.column.findUnique({
     where: { id: columnId },
     select: {
@@ -131,6 +144,7 @@ export async function deleteColumn(columnId: string) {
 }
 
 export async function createCard(columnId: string, title: string, boardId: string) {
+  await requireColumnAccess(columnId)
   const lastCard = await prisma.card.findFirst({
     where: { columnId },
     orderBy: { position: 'desc' },
@@ -150,6 +164,7 @@ export async function createCard(columnId: string, title: string, boardId: strin
 }
 
 export async function deleteCard(cardId: string, boardId: string) {
+  await requireCardAccess(cardId)
   await prisma.$transaction(async (tx) => {
     const card = await tx.card.findUnique({
       where: { id: cardId },
@@ -188,6 +203,7 @@ export async function updateCard(
   description: string | null,
   boardId: string
 ) {
+  await requireCardAccess(cardId)
   await prisma.card.update({
     where: {
       id: cardId
@@ -209,6 +225,8 @@ export async function updateCardPositions(
   overCards: CardPosition[],
   boardId: string
 ) {
+  await requireColumnAccess(activeColumnId)
+  await requireColumnAccess(overColumnId)
   await prisma.$transaction([
     ...activeCards.map((card, index) => 
       prisma.card.update({

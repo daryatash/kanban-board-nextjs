@@ -1,6 +1,6 @@
 'use client'
 
-import { createCard } from "@/app/actions"
+import { createCard } from "@/app/actions/actions"
 import { useHandleSubmit } from "@/app/hooks/useHandleSubmit"
 
 type AddCardProps = {

@@ -1,6 +1,6 @@
 'use client'
 
-import { updateCard } from "@/app/actions"
+import { updateCard } from "@/app/actions/actions"
 import { Card } from "@/generated/prisma/client"
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogOverlay, DialogPortal, DialogTitle } from "@radix-ui/react-dialog"
 import { useState } from "react"

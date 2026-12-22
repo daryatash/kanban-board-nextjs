@@ -1,6 +1,6 @@
 'use client'
 
-import { BoardWithColumns } from "@/app/actions"
+import { BoardWithColumns } from "@/app/actions/actions"
 import dynamic from "next/dynamic"
 
 const BoardClient = dynamic(() => import('./BoardClient'), {

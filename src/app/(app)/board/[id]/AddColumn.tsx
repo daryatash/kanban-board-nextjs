@@ -1,6 +1,6 @@
 "use client";
 
-import { createColumn } from "@/app/actions";
+import { createColumn } from "@/app/actions/actions";
 import { useHandleSubmit } from "@/app/hooks/useHandleSubmit";
 
 type AddColumnProps = {

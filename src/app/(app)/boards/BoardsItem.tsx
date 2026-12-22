@@ -1,9 +1,9 @@
 import Link from "next/link";
-import { BoardWithCount, deleteBoard, renameBoard } from "../actions";
+import { BoardWithCount, deleteBoard, renameBoard } from "../../actions/actions";
 import { useState } from "react";
-import { useHandleRename } from "../hooks/useHandleRename";
-import EditButton from "../board/[id]/EditButton";
-import ConfirmDialog from "../components/ConfirmDialog";
+import { useHandleRename } from "../../hooks/useHandleRename";
+import EditButton from "../../components/EditButton";
+import ConfirmDialog from "../../components/ConfirmDialog";
 
 type BoardsItemProps = {
   board: BoardWithCount;

@@ -1,6 +1,6 @@
 "use client";
 
-import { BoardWithColumns, createColumn, updateCardPositions } from "@/app/actions";
+import { BoardWithColumns, createColumn, updateCardPositions } from "@/app/actions/actions";
 import Column from "./Column";
 import {
   closestCorners,
@@ -17,7 +17,6 @@ import { arrayMove, sortableKeyboardCoordinates } from "@dnd-kit/sortable";
 import { useState, useEffect } from "react";
 import type { Card } from "@/generated/prisma/client";
 import EditCardModal from "./EditCardModal";
-import AddColumn from "./AddColumn";
 import InlineCreateForm from "@/app/components/InlineCreateForm";
 
 type BoardClientProps = {

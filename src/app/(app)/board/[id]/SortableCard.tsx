@@ -2,8 +2,8 @@ import type { Card } from "@/generated/prisma/client";
 import DeleteButton from "./DeleteButton";
 import { useSortable } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
-import { deleteCard } from "@/app/actions";
-import EditButton from "./EditButton";
+import { deleteCard } from "@/app/actions/actions";
+import EditButton from "../../../components/EditButton";
 
 type SortableCardProps = {
   card: Card;

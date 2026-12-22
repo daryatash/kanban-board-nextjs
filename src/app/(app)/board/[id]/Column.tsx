@@ -1,7 +1,6 @@
 "use client";
 
-import { ColumnWithCards, createCard, deleteColumn, renameColumn } from "@/app/actions";
-import AddCard from "./AddCard";
+import { ColumnWithCards, createCard, deleteColumn, renameColumn } from "@/app/actions/actions";
 import SortableCard from "./SortableCard";
 import {
   SortableContext,
@@ -9,10 +8,9 @@ import {
 } from "@dnd-kit/sortable";
 import { useDroppable } from "@dnd-kit/core";
 import type { Card } from "@/generated/prisma/client";
-import DeleteButton from "./DeleteButton";
-import EditButton from "./EditButton";
+import EditButton from "../../../components/EditButton";
 import { useState } from "react";
-import ConfirmDialog from "../../components/ConfirmDialog";
+import ConfirmDialog from "../../../components/ConfirmDialog";
 import InlineCreateForm from "@/app/components/InlineCreateForm";
 import { useHandleRename } from "@/app/hooks/useHandleRename";
 
