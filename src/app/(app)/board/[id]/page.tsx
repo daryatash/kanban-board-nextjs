@@ -1,5 +1,6 @@
 import { Suspense } from 'react'
 import BoardContent from './BoardContent'
+import BoardSkeleton from './BoardSkeleton'
 
 type BoardPageProps = {
   params: Promise<{ id: string }>
@@ -7,7 +8,7 @@ type BoardPageProps = {
 
 export default function BoardPage({ params }: BoardPageProps) {
   return (
-    <Suspense fallback={<div className="p-8 text-center text-gray-500">Загрузка доски...</div>}>
+    <Suspense fallback={<BoardSkeleton />}>
       <BoardContent params={params} />
     </Suspense>
   )
