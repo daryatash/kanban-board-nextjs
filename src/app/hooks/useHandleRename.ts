@@ -9,7 +9,8 @@ export function useHandleRename({ onRename, initialValue }: UseHandleRenameProps
   const [title, setTitle] = useState(initialValue);
   const [isSaving, setIsSaving] = useState(false);
   const [isEditing, setIsEditing] = useState(false);
-
+  const [error, setError] = useState<string | null>(null)
+  
   async function handleRename() {
     const trimmed = title.trim()
     if (!trimmed || isSaving) return;
@@ -17,6 +18,8 @@ export function useHandleRename({ onRename, initialValue }: UseHandleRenameProps
     try {
       await onRename(trimmed);
       setIsEditing(false);
+    } catch (e) {
+      setError(e instanceof Error ? e.message : 'Ошибка сохранения')
     } finally {
       setIsSaving(false);
     }
@@ -30,5 +33,6 @@ export function useHandleRename({ onRename, initialValue }: UseHandleRenameProps
     isSaving,
     setIsSaving,
     handleRename,
+    error
   };
 }

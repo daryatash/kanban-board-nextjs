@@ -16,6 +16,7 @@ export default function InlineCreateForm({ buttonLabel, placeholder, onSave }: I
     setIsEditing,
     isSubmitting,
     handleSubmit,
+    error
   } = useHandleSubmit({ onSave })
 
   if (!isEditing) {
@@ -66,6 +67,7 @@ export default function InlineCreateForm({ buttonLabel, placeholder, onSave }: I
         >
           Отмена
         </button>
+        {error && <span className="text-xs text-red-600">{error}</span>}
       </div>
     </div>
   )

@@ -15,6 +15,7 @@ export default function EditCardModal({ card, boardId, onClose }: EditCardModalP
   const [title, setTitle] = useState(card.title)
   const [description, setDescription] = useState(card.description ?? '')
   const [isSaving, setIsSaving] = useState(false)
+  const [error, setError] = useState<string | null>(null)
 
   async function handleSave() {
     if (!title.trim() || isSaving) return
@@ -22,6 +23,8 @@ export default function EditCardModal({ card, boardId, onClose }: EditCardModalP
     try {
       await updateCard(card.id, title.trim(), description.trim() || null, boardId)
       onClose()
+    } catch (e) {
+      setError(e instanceof Error ? e.message : 'Ошибка сохранения')
     } finally {
       setIsSaving(false)
     }
@@ -101,6 +104,7 @@ export default function EditCardModal({ card, boardId, onClose }: EditCardModalP
             >
               {isSaving ? 'Сохранение...' : 'Сохранить'}
             </button>
+            {error && <span className="text-xs text-red-600">{error}</span>}
           </div>
         </DialogContent>
       </DialogPortal>

@@ -8,6 +8,7 @@ export function useHandleSubmit({ onSave }: UseHandleSubmitProps) {
   const [title, setTitle] = useState("");
   const [isEditing, setIsEditing] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [error, setError] = useState<string | null>(null)
 
   const handleSubmit = async () => {
     const trimmed = title.trim()
@@ -17,6 +18,8 @@ export function useHandleSubmit({ onSave }: UseHandleSubmitProps) {
       await onSave(trimmed);
       setTitle("");
       setIsEditing(false);
+    } catch (e) {
+      setError(e instanceof Error ? e.message : 'Ошибка сохранения')
     } finally {
       setIsSubmitting(false);
     }
@@ -29,6 +32,7 @@ export function useHandleSubmit({ onSave }: UseHandleSubmitProps) {
     setIsEditing,
     isSubmitting,
     setIsSubmitting,
-    handleSubmit
+    handleSubmit,
+    error
   }
 }

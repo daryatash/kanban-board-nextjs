@@ -1,7 +1,7 @@
 'use client'
 
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogOverlay, DialogPortal, DialogTitle } from "@radix-ui/react-dialog"
-import { useTransition } from "react"
+import { useState, useTransition } from "react"
 
 type ConfirmDialogProps = {
   title: string
@@ -19,11 +19,16 @@ export default function ConfirmDialog({
   onClose,
 }: ConfirmDialogProps) {
   const [isPending, startTransition] = useTransition()
+  const [error, setError] = useState<string | null>(null)
 
   function handleConfirm() {
     startTransition(async () => {
-      await onConfirm()
-      onClose()
+      try {
+        await onConfirm()
+        onClose()
+      } catch (e) {
+        setError(e instanceof Error ? e.message : 'Ошибка')
+      }
     })
   }
 
@@ -56,6 +61,7 @@ export default function ConfirmDialog({
             >
               {isPending ? 'Удаление...' : confirmLabel}
             </button>
+            {error && <span className="text-xs text-red-600">{error}</span>}
           </div>
         </DialogContent>
       </DialogPortal>
