@@ -1,7 +1,7 @@
 import { getBoard } from "@/app/actions/actions"
 import BoardClientWrapper from "./BoardClientWrapper";
 import { requireUserOrRedirect } from "@/app/actions/actionsHelpers";
-import { redirect } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 
 type BoardContentProps = {
   params: Promise<{ id: string }>
@@ -15,7 +15,8 @@ export default async function BoardContent({ params }: BoardContentProps) {
   try {
     board = await getBoard(id)
   } catch {
-    redirect('/boards')
+    // redirect('/boards')
+    notFound()
   }
 
   if (!board) return <div className="p-8 text-center text-gray-500">Доска не найдена</div>
