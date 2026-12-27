@@ -1,0 +1,62 @@
+openapi: 3.1.0
+info:
+  title: Kanban Board API
+  version: 1.0.0
+  description: API для управления канбан-досками
+
+servers:
+  - url: https://kanban-board-nextjs-g8x7n0ja4-daryatash.vercel.app
+    description: Production сервер (Vercel)
+
+paths:
+  /api/boards:
+    get:
+      summary: Получить список досок
+      responses:
+        '200':
+          description: Список досок
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Board'
+        '401':
+          description: Не авторизован
+    post:
+      summary: Создать доску
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                title:
+                  type: string
+              required:
+                - title
+      responses:
+        '201':
+          description: Доска создана
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Board'
+        '400':
+          description: Невалидные данные
+
+components:
+  schemas:
+    Board:
+      type: object
+      properties:
+        id:
+          type: string
+        title:
+          type: string
+        _count:
+          type: object
+          properties:
+            columns:
+              type: integer
