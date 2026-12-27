@@ -1,6 +1,12 @@
 import { Suspense } from "react";
 import BoardsListContent from "./BoardsListContent";
 import BoardsSkeleton from "./BoardsSkeleton";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: 'Мои доски',
+  description: 'Список ваших канбан-досок',
+}
 
 export default function BoardsPage() {
   return (

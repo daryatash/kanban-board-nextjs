@@ -1,5 +1,13 @@
 import { Suspense } from "react";
 import Header from "../components/Header";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: {
+    template: '%s | Kanban Board',
+    default: 'Kanban Board',
+  },
+}
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {
   return (
